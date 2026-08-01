@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>AmigoOPT — Магазин</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="topbar">
+    <button class="topbar__back" id="backBtn" aria-label="Назад" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="topbar__brand">
+      <span class="topbar__logo">🧃</span>
+      <span class="topbar__name">AmigoOPT</span>
+    </div>
+    <div class="topbar__spacer"></div>
+  </header>
+
+  <!-- ==================== SCREEN: КАТАЛОГ ==================== -->
+  <main class="screen screen--active" data-screen="catalog">
+
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M21 21L16.65 16.65" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="text" id="searchInput" placeholder="Поиск товаров…" />
+    </div>
+
+    <div class="chips" id="categoryChips"></div>
+
+    <section class="section" id="newSection">
+      <h2 class="section__title"><span class="section__badge">NEW</span> Новинки</h2>
+      <div class="new-row" id="newRow"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section__title">Каталог</h2>
+      <div class="list" id="productList"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== SCREEN: КАРТОЧКА ТОВАРА ==================== -->
+  <main class="screen" data-screen="product">
+    <div class="product-hero">
+      <img id="productImage" src="" alt="" />
+    </div>
+    <div class="product-body">
+      <h1 class="product-title" id="productTitle"></h1>
+
+      <div class="step">
+        <div class="step__head"><span class="step__num">1</span> Выберите сумму заказа</div>
+        <div class="step__body" id="tierList"></div>
+      </div>
+
+      <div class="step" id="flavorStep" hidden>
+        <div class="step__head"><span class="step__num">2</span> Выберите вкус</div>
+        <div class="step__body chips chips--wrap" id="flavorList"></div>
+      </div>
+
+      <div class="step" id="qtyStep" hidden>
+        <div class="step__head"><span class="step__num">3</span> Выберите количество</div>
+        <div class="qty-row">
+          <span class="qty-label">Количество:</span>
+          <div class="stepper">
+            <button id="qtyMinus" aria-label="Меньше">−</button>
+            <span id="qtyValue">1</span>
+            <button id="qtyPlus" aria-label="Больше">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticky-bar">
+      <div class="sticky-bar__total" id="productTotal">Итого: 0 ₽</div>
+      <button class="btn btn--primary" id="addToCartBtn" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 4H5L5.4 6M5.4 6H19L17 13H7L5.4 6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="19" r="1.4" fill="currentColor"/><circle cx="16" cy="19" r="1.4" fill="currentColor"/></svg>
+        Добавить в корзину
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN: КОРЗИНА ==================== -->
+  <main class="screen" data-screen="cart">
+    <div class="cart-wrap" id="cartWrap"></div>
+  </main>
+
+  <!-- ==================== SCREEN: ОФОРМЛЕНИЕ ЗАКАЗА ==================== -->
+  <main class="screen" data-screen="checkout">
+    <h1 class="section__title" style="padding:0 16px;">Оформление заказа</h1>
+    <form class="form" id="checkoutForm">
+      <label class="field">
+        <span>ФИО *</span>
+        <input type="text" name="fio" placeholder="Иванов Иван Иванович" required />
+      </label>
+      <label class="field">
+        <span>Город *</span>
+        <input type="text" name="city" placeholder="Москва" required />
+      </label>
+      <label class="field">
+        <span>Адрес доставки *</span>
+        <textarea name="address" placeholder="Улица, дом, квартира/офис" required></textarea>
+      </label>
+      <label class="field">
+        <span>Номер телефона *</span>
+        <input type="tel" name="phone" placeholder="+7 (999) 123-45-67" required />
+      </label>
+      <label class="field">
+        <span>Комментарий к заказу</span>
+        <textarea name="comment" placeholder="Дополнительная информация…"></textarea>
+      </label>
+      <button type="submit" class="btn btn--gold btn--full">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12L10 18L20 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Подтвердить заказ
+      </button>
+    </form>
+  </main>
+
+  <!-- ==================== SCREEN: УСПЕХ ==================== -->
+  <main class="screen" data-screen="success">
+    <div class="success">
+      <div class="success__icon">✅</div>
+      <h1>Заказ оформлен</h1>
+      <p>Мы получили ваш заказ. Менеджер свяжется с вами в личных сообщениях для подтверждения оплаты и деталей доставки.</p>
+      <button class="btn btn--primary" id="successBackBtn">Вернуться в магазин</button>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN: АКЦИИ ==================== -->
+  <main class="screen" data-screen="promos">
+    <div class="empty">
+      <div class="empty__icon">🔥</div>
+      <h2>Акций пока нет</h2>
+      <p>Загляните позже — здесь появятся акции и спецпредложения.</p>
+    </div>
+  </main>
+
+  <!-- ==================== SCREEN: КОНТАКТЫ ==================== -->
+  <main class="screen" data-screen="contacts">
+    <div class="contacts">
+      <h2 class="section__title">Контакты</h2>
+      <a class="contact-row" href="https://t.me/amigo0pt_bot" target="_blank">
+        <span class="contact-row__icon">💬</span>
+        <span>
+          <strong>Менеджер</strong>
+          <small>@amigo0pt_bot</small>
+        </span>
+      </a>
+      <p class="contacts__note">Оплата и подтверждение доставки — напрямую с менеджером в личных сообщениях.</p>
+    </div>
+  </main>
+
+  <!-- ==================== НИЖНЯЯ НАВИГАЦИЯ ==================== -->
+  <nav class="bottomnav">
+    <button class="bottomnav__item" data-nav="catalog">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 9L12 4L20 9V19C20 19.55 19.55 20 19 20H5C4.45 20 4 19.55 4 19V9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Магазин</span>
+    </button>
+    <button class="bottomnav__item" data-nav="promos">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C12 2 7 7 7 12.5C7 16 9.5 18 12 18C14.5 18 17 16 17 12.5C17 11 16.5 9.5 15.5 8C15.5 10 14 10.5 14 10.5C14.5 8 13 5 12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 15C9.5 16.5 10.5 18 12 18C13.5 18 14.5 16.5 14.5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>Акции</span>
+    </button>
+    <button class="bottomnav__item" data-nav="cart">
+      <span class="bottomnav__icon-wrap">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 4H5L5.4 6M5.4 6H19L17 13H7L5.4 6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="8" cy="19" r="1.3" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="19" r="1.3" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span class="badge" id="cartBadge" hidden>0</span>
+      </span>
+      <span>Корзина</span>
+    </button>
+    <button class="bottomnav__item" data-nav="contacts">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 5C4 4.45 4.45 4 5 4H8.5L10.2 8.5L8 10C8.9 12 10 13.1 12 14L13.5 11.8L18 13.5V17C18 17.55 17.55 18 17 18C10 18 4 12 4 5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span>Контакты</span>
+    </button>
+  </nav>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
